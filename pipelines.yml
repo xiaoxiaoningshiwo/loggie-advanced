@@ -1,0 +1,15 @@
+pipelines:
+  - name: local
+    sources:
+      - type: file
+        name: demo
+        paths:
+          - /tmp/log/*.log
+        fields:
+          topic: "loggie"
+    sink:
+      type: dev
+      codec:
+        type: json
+        printEvents: true
+        pretty: true

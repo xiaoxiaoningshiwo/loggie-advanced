@@ -1,0 +1,116 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: logconfigs.loggie.io
+spec:
+  group: loggie.io
+  versions:
+  - name: v1beta1
+    served: true
+    storage: true
+    schema:
+      openAPIV3Schema:
+        type: object
+        properties:
+          spec:
+            type: object
+            properties:
+              selector:
+                type: object
+                properties:
+                  cluster:
+                    type: string
+                  type:
+                    type: string
+                    enum:
+                    - pod
+                    - node
+                    - cluster
+                    - vm
+                    - workload
+                    - all
+                  labelSelector:
+                    type: object
+                    additionalProperties:
+                      type: string
+                  nodeSelector:
+                    type: object
+                    additionalProperties:
+                      type: string
+                  namespaceSelector:
+                    type: array
+                    items:
+                      type: string
+                  excludeNamespaceSelector:
+                    type: array
+                    items:
+                      type: string
+                  workloadSelector:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        type:
+                          type: array
+                          items:
+                            type: string
+                        nameSelector:
+                          type: array
+                          items:
+                            type: string
+                        namespaceSelector:
+                          type: array
+                          items:
+                            type: string
+                        excludeNamespaceSelector:
+                          type: array
+                          items:
+                            type: string
+                required:
+                - type
+              pipeline:
+                type: object
+                properties:
+                  name:
+                    type: string
+                  sources:
+                    type: string
+                  sink:
+                    type: string
+                  interceptors:
+                    type: string
+                  sinkRef:
+                    type: string
+                  interceptorRef:
+                    type: string
+                  queue:
+                    type: string
+                required:
+                - sources
+            required:
+            - selector
+            - pipeline
+          status:
+            type: object
+            properties:
+              message:
+                type: object
+                properties:
+                  reason:
+                    type: string
+                  lastTransitionTime:
+                    type: string
+                  observedGeneration:
+                    type: integer
+                    format: int64
+    additionalPrinterColumns:
+    - name: Age
+      type: date
+      jsonPath: .metadata.creationTimestamp
+  scope: Namespaced
+  names:
+    plural: logconfigs
+    singular: logconfig
+    kind: LogConfig
+    shortNames:
+    - lgc

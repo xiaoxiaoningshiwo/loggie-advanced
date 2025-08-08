@@ -1,0 +1,9 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- loggie.io_logconfigs.yaml
+- loggie.io_clusterlogconfigs.yaml
+- loggie.io_sinks.yaml
+- loggie.io_interceptors.yaml
+- loggie.io_vms.yaml
